@@ -1,7 +1,7 @@
 # PHASE 2: multi-stage build.
 
 # ---- Stage 1: builder (has the Go toolchain, thrown away afterwards) ----
-FROM golang:1.25-alpine AS builder
+FROM golang:1.27-alpine AS builder
 WORKDIR /src
 
 COPY go.mod ./
@@ -13,7 +13,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/server .
 
 # ---- Stage 2: runtime (only the binary, no compiler) ----
-FROM alpine:3.21
+FROM alpine:3.25
 ENV APP_VERSION=phase2
 
 # Don't run as root inside the container
