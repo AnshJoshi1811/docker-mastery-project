@@ -37,6 +37,6 @@ func newMux() *http.ServeMux {
 
 func main() {
 	addr := ":8000"
-	log.Printf("listening on %s", addr)
+	log.Printf("listening %s", addr)
 	log.Fatal(http.ListenAndServe(addr, newMux()))
 }
